@@ -2,7 +2,7 @@ name: neofetch
 
 on:
   schedule:
-    - cron: "23 */6 * * *"
+    - cron: "23 4 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -21,7 +21,7 @@ jobs:
   render:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Render assets/neofetch.svg
         run: python3 scripts/neofetch.py
