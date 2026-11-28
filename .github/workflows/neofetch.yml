@@ -1,0 +1,41 @@
+name: neofetch
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/neofetch.py
+      - .github/workflows/neofetch.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: neofetch
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Render assets/neofetch.svg
+        run: python3 scripts/neofetch.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit if it changed
+        run: |
+          if git diff --quiet -- assets/neofetch.svg; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/neofetch.svg
+          git commit -m "chore: refresh neofetch"
+          git push
