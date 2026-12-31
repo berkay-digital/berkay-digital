@@ -39,7 +39,7 @@ SECTIONS = [
         ("printer", "modded ender-3"),
     ]),
     ("servers", [
-        ("home", "minisforum mini pc, ryzen 5, 32 gb, on 24/7"),
+        ("home", "minisforum mini pc"),
         ("cloud", "hetzner vps"),
     ]),
 ]
